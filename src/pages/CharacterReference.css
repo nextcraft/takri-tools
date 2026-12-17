@@ -273,7 +273,19 @@
   text-align: center;
   font-size: 0.82rem;
   color: var(--text-muted);
-  margin-bottom: 20px;
+  margin-bottom: 8px;
+}
+
+.ref-detail-note {
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0 0 16px;
+}
+
+.ref-detail-note a {
+  color: var(--accent-primary);
 }
 
 .ref-detail-meta {

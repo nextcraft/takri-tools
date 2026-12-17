@@ -1,7 +1,14 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
-import { REFERENCE_SECTIONS, ALL_REFERENCE_CHARS } from '../data/takri-mappings';
+import {
+  REFERENCE_SECTIONS,
+  ALL_REFERENCE_CHARS,
+  UNICODE_VERSION,
+  UNICODE_TAKRI_CHART_URL,
+  UNICODE_TAKRI_SPEC_URL,
+  VIRAMA_ORTHOGRAPHY_NOTE,
+} from '../data/takri-mappings';
 import { showToast } from '../lib/script-utils';
 import { saveReaderImport, savePracticeSheetsImport } from '../lib/tool-bridge';
 import { TAKRI_SNAP_FORMAL_NAME } from '../data/takri-snap';
@@ -20,6 +27,8 @@ function matchesSearch(char, query) {
     char.devanagari,
     char.roman,
     char.name,
+    char.unicodeName,
+    char.annotation,
     char.code,
     char.code?.replace('U+', ''),
   ].filter(Boolean);
@@ -127,8 +136,23 @@ function DetailPanel({ char, onClose }) {
           )}
         </div>
 
-        <h2 id="ref-detail-title" className="ref-detail-name">{char.name}</h2>
+        <h2 id="ref-detail-title" className="ref-detail-name">{char.unicodeName || char.name}</h2>
+        {char.unicodeName && char.name && char.unicodeName !== char.name && (
+          <p className="ref-detail-section">{char.name}</p>
+        )}
         <p className="ref-detail-section">{char.sectionLabel}</p>
+        {char.sharedPunctuation && (
+          <p className="ref-detail-note">Shared Devanagari punctuation. This character is not in the Takri block.</p>
+        )}
+        {char.annotation && <p className="ref-detail-note">{char.annotation}</p>}
+        {char.code === 'U+116B6' && (
+          <p className="ref-detail-note">
+            {VIRAMA_ORTHOGRAPHY_NOTE}{' '}
+            <a href={UNICODE_TAKRI_SPEC_URL} target="_blank" rel="noopener noreferrer">
+              Unicode {UNICODE_VERSION} §15.4
+            </a>
+          </p>
+        )}
 
         <dl className="ref-detail-meta">
           {char.roman && (
@@ -177,7 +201,7 @@ function DetailPanel({ char, onClose }) {
 
         <a
           className="ref-unicode-link"
-          href="https://www.unicode.org/charts/PDF/U11680.pdf"
+          href={UNICODE_TAKRI_CHART_URL}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -278,7 +302,7 @@ export default function CharacterReference() {
       <div className="ref-container">
         <header className="ref-header">
           <h1>𑚦𑚤𑚶𑚘 𑚨𑚫𑚛𑚤𑚶𑚡 · Character Reference</h1>
-          <p>Browse the complete Takri Unicode block (U+11680–U+116CF) with Devanagari equivalents</p>
+          <p>Browse the 68 assigned Takri characters in Unicode {UNICODE_VERSION} (U+11680–U+116CF)</p>
         </header>
 
         <div className="ref-search-wrapper">
@@ -347,7 +371,7 @@ export default function CharacterReference() {
 
         <footer className="ref-footer">
           <p>
-            Unicode block U+11680–U+116CF · Takri glyphs rendered with{' '}
+            Unicode {UNICODE_VERSION} · block U+11680–U+116CF · 68 assigned characters · glyphs rendered with{' '}
             <a href="https://fonts.google.com/noto/specimen/Noto+Sans+Takri" target="_blank" rel="noopener noreferrer">
               Noto Sans Takri
             </a>

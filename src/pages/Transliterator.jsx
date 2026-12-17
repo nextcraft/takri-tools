@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { TRANSLITERATOR_MAPPINGS } from '../data/takri-mappings';
 import { OfflineTransliterator, apiTransliterate } from '../lib/transliterator';
 import { showToast } from '../lib/script-utils';
+import SpellingNotes from '../components/SpellingNotes';
 import './Transliterator.css';
 
 // ============================================================
@@ -255,6 +256,13 @@ export default function Transliterator() {
             <div className="panel-body takri-body">
               {takOutput || <span className="placeholder-text">Takri output will appear here…</span>}
             </div>
+            <SpellingNotes
+              items={[{
+                key: 'takri-output',
+                text: takOutput,
+                onApply: setTakOutput,
+              }]}
+            />
           </div>
         </div>
 

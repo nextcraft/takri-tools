@@ -1,8 +1,18 @@
 /* ========================================
    Takri Tools — Shared Takri/Devanagari/Roman Mappings
-   Unicode Block U+11680–U+116C9
-   Source: Unicode Standard + Aksharamukha
+   Unicode 18.0.0 block U+11680–U+116CF
+   68 assigned characters. U+116BA–U+116BF and U+116CA–U+116CF are reserved.
+   Source: Unicode 18.0 names list + Aksharamukha
    ======================================== */
+
+import { OM_SEQUENCE_NOTE, SHARED_PUNCTUATION_NOTE, UNICODE_CHARACTER_META } from './unicode.js';
+
+export {
+  UNICODE_VERSION,
+  UNICODE_TAKRI_CHART_URL,
+  UNICODE_TAKRI_SPEC_URL,
+  VIRAMA_ORTHOGRAPHY_NOTE,
+} from './unicode.js';
 
 // ============================================================
 // Complete Takri character data from the Unicode block
@@ -125,10 +135,22 @@ export const SIGNS = {
 };
 
 export const SYMBOLS = {
-  danda:       { takri: '\u0964', devanagari: '\u0964', roman: '.',    name: 'Danda' },
-  doubleDanda: { takri: '\u0965', devanagari: '\u0965', roman: '..',   name: 'Double Danda' },
-  om:          { takri: '\u{11688}\u{116AB}', devanagari: '\u0950', roman: "oom'", name: 'Om' },
-  avagraha:    { takri: '\u093D', devanagari: '\u093D', roman: 'a;',   name: 'Avagraha' },
+  danda: {
+    takri: '\u0964', devanagari: '\u0964', roman: '.', name: 'Danda',
+    sharedPunctuation: true, annotation: SHARED_PUNCTUATION_NOTE,
+  },
+  doubleDanda: {
+    takri: '\u0965', devanagari: '\u0965', roman: '..', name: 'Double Danda',
+    sharedPunctuation: true, annotation: SHARED_PUNCTUATION_NOTE,
+  },
+  om: {
+    takri: '\u{11688}\u{116AB}', devanagari: '\u0950', roman: "oom'", name: 'Om',
+    annotation: OM_SEQUENCE_NOTE,
+  },
+  avagraha: {
+    takri: '\u093D', devanagari: '\u093D', roman: 'a;', name: 'Avagraha',
+    sharedPunctuation: true, annotation: SHARED_PUNCTUATION_NOTE,
+  },
 };
 
 export const NUMERALS = [
@@ -153,6 +175,18 @@ export const ALL_CHARACTERS = [
   ...ALL_CONSONANTS,
   ...SPECIAL_CONSONANTS,
 ];
+
+for (const char of [
+  ...VOWELS,
+  ...VOWEL_SIGNS,
+  ...ALL_CONSONANTS,
+  ...SPECIAL_CONSONANTS,
+  ...Object.values(SIGNS),
+  ...NUMERALS,
+]) {
+  const meta = UNICODE_CHARACTER_META[char.code];
+  if (meta) Object.assign(char, meta);
+}
 
 // ============================================================
 // CHARACTER REFERENCE — structured sections for the explorer UI

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { copyToClipboard, showToast } from '../lib/script-utils';
+import { UNICODE_VERSION } from '../data/takri-mappings';
 import './AgentsKit.css';
 
 const fadeIn = {
@@ -59,7 +60,7 @@ export default function AgentsKit() {
         <header className="ak-header">
           <h1>Agents Kit</h1>
           <p>
-            Produce real Unicode Takri from Cursor, Claude Code, Cline, OpenCode, Codex, Kilo, and
+            Produce real Unicode {UNICODE_VERSION} Takri from Cursor, Claude Code, Cline, OpenCode, Codex, Kilo, and
             any other agent that can run a shell. Models must not invent Takri glyphs.
           </p>
         </header>

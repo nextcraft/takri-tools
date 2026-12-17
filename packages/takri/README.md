@@ -1,6 +1,6 @@
 # @nextcraft/takri
 
-CLI, MCP server, and library so coding agents can produce **Unicode Takri** from Devanagari or Roman. Humans proofread via Devanagari.
+CLI, MCP server, and library so coding agents can produce **Unicode 18.0.0 Takri** from Devanagari or Roman. Humans proofread via Devanagari. `lint` accepts the 68 assigned Takri characters and reports spelling suggestions without rewriting them.
 
 Site: [Takri Agents Kit](https://Nextcraft.github.io/takri-tools/#/agents-kit)
 

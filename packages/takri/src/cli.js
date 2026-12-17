@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { readFileSync } from 'node:fs';
-import { fromDevanagari, fromRoman, decode, lint, pack } from './index.js';
+import { fromDevanagari, fromRoman, decode, lint, pack, UNICODE_VERSION } from './index.js';
 import { runInit } from './init.js';
 import { runMcp } from './mcp.js';
 
@@ -19,6 +19,7 @@ const USAGE = {
   ],
   kinds: ['caption', 'proverb-card', 'readme-heading', 'generic'],
   langs: ['dogri', 'kangri', 'pahari', 'hi', 'und'],
+  unicode: UNICODE_VERSION,
 };
 
 function parseFlags(argv) {

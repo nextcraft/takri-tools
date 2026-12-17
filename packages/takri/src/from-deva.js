@@ -10,9 +10,10 @@ import {
 } from './mappings.js';
 import { decode } from './decode.js';
 
+import { isDevanagariCodePoint } from './unicode.js';
+
 function isDevanagariChar(ch) {
-  const cp = ch.codePointAt(0);
-  return cp >= 0x0900 && cp <= 0x097f;
+  return isDevanagariCodePoint(ch.codePointAt(0));
 }
 
 function buildDevaToTakri() {

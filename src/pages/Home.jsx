@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import HeroSection from '../hero/HeroSection';
 import ToolCard from '../components/ToolCard';
 import { TAKRI_SNAP_FORMAL_NAME, TAKRI_SNAP_TITLE_TAKRI } from '../data/takri-snap';
+import { UNICODE_VERSION, UNICODE_TAKRI_CHART_URL } from '../data/takri-mappings';
 import './Home.css';
 
 const sectionVariants = {
@@ -118,7 +119,7 @@ export default function Home() {
               part of cultural heritage.
             </p>
             <div className="about-meta">
-              <span className="about-badge">Unicode 6.1+</span>
+              <span className="about-badge">Unicode {UNICODE_VERSION}</span>
               <span className="about-badge">Block U+11680</span>
               <span className="about-badge">Open Source</span>
             </div>
@@ -135,7 +136,7 @@ export default function Home() {
               Aksharamukha
             </a>{' '}
             · Unicode character data from the{' '}
-            <a href="https://www.unicode.org/charts/PDF/U11680.pdf" target="_blank" rel="noopener noreferrer">
+            <a href={UNICODE_TAKRI_CHART_URL} target="_blank" rel="noopener noreferrer">
               Unicode Consortium
             </a>
           </p>

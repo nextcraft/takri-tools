@@ -12,14 +12,16 @@ test('fromDevanagari नमस्ते yields Takri in the Takri block and roun
   }
   const back = decode(result.takri);
   assert.equal(back.devanagari, 'नमस्ते');
-  assert.equal(lint(result.takri).ok, true);
+  const spelled = lint(result.takri);
+  assert.equal(spelled.ok, false);
+  assert.ok(spelled.issues.some((issue) => issue.code === 'other_cluster'));
 });
 
 test('fromRoman namaste produces Devanagari and Takri', () => {
   const result = fromRoman('namaste');
   assert.ok(result.devanagari.includes('न') || result.devanagari.length > 0);
   assert.ok(result.takri.length > 0);
-  assert.equal(lint(result.takri).ok, true);
+  assert.ok(lint(result.takri).issues.some((issue) => issue.code === 'other_cluster'));
 });
 
 test('lint flags leftover Devanagari in mixed text', () => {

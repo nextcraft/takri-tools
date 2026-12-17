@@ -8,7 +8,7 @@ A suite of digital tools for preserving and teaching the ancient **Takri script*
 
 ## About Takri
 
-**Takri** (𑚔𑚭𑚊𑚤𑚯) is a historical Brahmic script used for writing Dogri, Kangri, and other Pahari languages of northern India. Encoded in the Unicode block **U+11680–U+116CF** (Unicode 6.1+), Takri is closely related to Devanagari and shares a near one-to-one character correspondence with it.
+**Takri** (𑚔𑚭𑚊𑚤𑚯) is a historical Brahmic script used for writing Dogri, Kangri, and other Pahari languages of northern India. Encoded in the Unicode block **U+11680–U+116CF** (68 assigned characters in Unicode 18.0.0), Takri is closely related to Devanagari and shares a near one-to-one character correspondence with it.
 
 This project aims to create practical digital tools that make it easier to produce content in Takri, learn the script, and preserve this important part of cultural heritage.
 
@@ -33,6 +33,7 @@ Type in **Roman script** (Aksharamukha Readable scheme) and instantly see the ou
 - **API Mode**: Uses the [Aksharamukha](https://aksharamukha.appspot.com/) API for highest accuracy (handles complex conjuncts)
 - **Offline Mode**: Instant transliteration using a built-in engine (no internet required)
 - Copy-to-clipboard support for both scripts
+- Spelling notes for Unicode 18 Takri orthography (atomic vowels, ya/ra/ha conjuncts, geminates). Apply changes the Takri output only
 - Full keyboard mapping reference chart
 
 ### Practice Sheets
@@ -53,7 +54,8 @@ Browse the **complete Takri Unicode block** (U+11680–U+116CF) in an interactiv
 - Filter by category (vowels, consonant rows, signs, numerals, and more)
 - Click any character for a detail view with copy-to-clipboard for Takri, Devanagari, and Unicode
 - Deep-link to any character via URL query param (e.g. `#/character-reference?char=1168A`)
-- Link to the official Unicode chart PDF
+- Link to the Unicode 18.0 chart PDF
+- Official Unicode 18 names, including the Kha/ssa note, Archaic Kha, and the abbreviation-sign cross-references
 
 ### Copy Studio
 
@@ -63,6 +65,7 @@ A **staging workspace** for design tools like Canva and Adobe Express:
 - Edit individual words without retyping the whole sentence
 - Copy at sentence, line, word, or grapheme granularity (grapheme-safe via `Intl.Segmenter`)
 - Download PNG renders of words or lines when live text paste fails (Noto Sans Takri)
+- Spelling notes under the Takri preview, with Apply writing only the Takri text
 - Offline engine for instant feedback + optional API refinement for complex conjuncts
 
 ### Takri Reader
@@ -132,7 +135,7 @@ npm run deploy
 
 ## Unicode Reference
 
-The Takri script is encoded in the Unicode block **U+11680–U+116CF**:
+The Takri script is encoded in the Unicode block **U+11680–U+116CF** (Unicode 18.0.0, 68 assigned characters). U+116BA–U+116BF and U+116CA–U+116CF are reserved.
 
 | Range | Contents |
 |-------|----------|
@@ -146,7 +149,9 @@ The Takri script is encoded in the Unicode block **U+11680–U+116CF**:
 | U+116B9 | Abbreviation Sign (𑚹) |
 | U+116C0–U+116C9 | Digits (𑛀–𑛉) |
 
-Official chart: [Unicode U+11680 PDF](https://www.unicode.org/charts/PDF/U11680.pdf)
+Official chart: [Unicode 18.0 U+11680 PDF](https://www.unicode.org/Public/18.0.0/charts/PDF/U11680.pdf)
+
+Orthography follows [Unicode 18.0 §15.4](https://unicode.org/versions/Unicode18.0.0/core-spec/chapter-15/): independent vowels AA, AI, O, and AU are atomic; written conjuncts are two-consonant clusters whose second letter is ya, ra, or ha; doubled consonants are written once. The spelling layer reports these and leaves the literal text in place until you apply a suggestion.
 
 ---
 

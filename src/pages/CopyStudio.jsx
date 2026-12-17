@@ -13,6 +13,7 @@ import {
   copyToClipboard,
 } from '../lib/script-utils';
 import { consumeCopyStudioImport, saveReaderImport } from '../lib/tool-bridge';
+import SpellingNotes from '../components/SpellingNotes';
 import './CopyStudio.css';
 
 const TAKRI_FONT = "'Noto Sans Takri', sans-serif";
@@ -690,7 +691,6 @@ export default function CopyStudio() {
   const {
     romanText,
     setRomanText,
-    lines,
     fullTakri,
     mode,
     setMode,
@@ -701,6 +701,7 @@ export default function CopyStudio() {
     wordCount,
     charCount,
     lineCount,
+    lines: sourceLines,
   } = useCopyStudio();
 
   const [fontSize, setFontSize] = useState(72);
@@ -714,6 +715,23 @@ export default function CopyStudio() {
   const [lastCopied, setLastCopied] = useState('');
   const [stackOpen, setStackOpen] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
+  const [takriPatchState, setTakriPatchState] = useState({ roman: '', patches: {} });
+  const takriPatches = useMemo(
+    () => (takriPatchState.roman === romanText ? takriPatchState.patches : {}),
+    [takriPatchState, romanText],
+  );
+
+  const lines = useMemo(() => sourceLines.map((line) => ({
+    ...line,
+    words: line.words.map((word) => (
+      takriPatches[word.id] == null ? word : { ...word, takri: takriPatches[word.id] }
+    )),
+  })), [sourceLines, takriPatches]);
+
+  const displayTakri = useMemo(() => {
+    if (Object.keys(takriPatches).length === 0) return fullTakri;
+    return lines.map((line) => line.words.map((word) => word.takri).join(' ')).join('\n');
+  }, [takriPatches, fullTakri, lines]);
 
   const { stack, pushCopy, clearStack, count: stackCount } = useCopyStack();
 
@@ -729,16 +747,16 @@ export default function CopyStudio() {
   }, [setRomanText]);
 
   const handleReadInReader = useCallback(() => {
-    if (!fullTakri.trim()) {
+    if (!displayTakri.trim()) {
       showToast('Generate Takri text first');
       return;
     }
     saveReaderImport({
-      takri: fullTakri,
+      takri: displayTakri,
       title: 'From Copy Studio',
     });
     navigate('/reader');
-  }, [fullTakri, navigate]);
+  }, [displayTakri, navigate]);
 
   const hasContent = romanText.trim().length > 0;
   const scriptLabel = copyScript === 'takri' ? 'Takri' : 'Devanagari';
@@ -793,15 +811,15 @@ export default function CopyStudio() {
   }, [flashCopied, pushCopy, copyScript, copyGranularity]);
 
   const handleDownloadPng = useCallback(() => {
-    if (!fullTakri) return;
-    const { dataUrl } = renderTextToPng(fullTakri, {
+    if (!displayTakri) return;
+    const { dataUrl } = renderTextToPng(displayTakri, {
       fontFamily: TAKRI_FONT,
       fontSize,
       color: '#f0a500',
     });
     downloadPng(dataUrl, 'takri-copy-studio.png');
     showToast('Downloaded takri-copy-studio.png');
-  }, [fullTakri, fontSize]);
+  }, [displayTakri, fontSize]);
 
   const handleRequestClearStack = useCallback(() => {
     if (stackCount === 0) return;
@@ -890,7 +908,7 @@ export default function CopyStudio() {
           </div>
         </div>
         <div className="cs-header-hint">
-          {fullTakri.trim() && (
+          {displayTakri.trim() && (
             <button type="button" className="cs-header-link-btn" onClick={handleReadInReader}>
               Read in Reader
             </button>
@@ -994,6 +1012,19 @@ export default function CopyStudio() {
                     onCopy={performCopy}
                   />
                 </div>
+                <SpellingNotes
+                  items={lines.flatMap((line) => line.words.map((word) => ({
+                    key: word.id,
+                    text: word.takri,
+                    onApply: (next) => setTakriPatchState((prev) => ({
+                      roman: romanText,
+                      patches: {
+                        ...(prev.roman === romanText ? prev.patches : {}),
+                        [word.id]: next,
+                      },
+                    })),
+                  })))}
+                />
               </div>
             </div>
           </section>
