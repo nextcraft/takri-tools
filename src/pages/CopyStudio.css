@@ -85,7 +85,7 @@
   padding: 0;
   border: none;
   background: none;
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .cs-tools-rail {
@@ -175,7 +175,7 @@
   padding: 0;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--cs-text-secondary);
   align-self: center;
 }
@@ -256,7 +256,7 @@
 .cs-rail-status-dot {
   width: 5px;
   height: 5px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--ok);
   margin-top: 2px;
   align-self: center;
@@ -320,7 +320,7 @@
   padding: 12px 14px;
   background: var(--paper);
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   z-index: 50;
   min-width: 56px;
 }
@@ -447,7 +447,7 @@
   padding: 14px 16px;
   background: var(--paper);
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -483,7 +483,7 @@
 .cs-preview-panel {
   background: var(--paper);
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
@@ -598,7 +598,7 @@
   color: var(--cs-text-muted);
   background: var(--paper);
   border: 1px dashed var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .cs-word-lines {
@@ -610,7 +610,7 @@
 .cs-word-line {
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 12px 14px;
   cursor: pointer;
 }
@@ -663,7 +663,7 @@
   gap: 3px;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 10px 12px 8px;
   min-width: 80px;
   cursor: pointer;
@@ -700,7 +700,7 @@
   padding: 0;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--cs-text-muted);
   opacity: 0;
 }
@@ -730,7 +730,7 @@
   font-size: 1.05rem;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 4px 8px;
 }
 
@@ -809,7 +809,7 @@
   padding: 0 10px;
   background: transparent;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 0.78rem;
@@ -824,15 +824,15 @@
 }
 
 .cs-footer-stack-btn.open {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--accent-ink);
   border-color: var(--ink);
 }
 
 .cs-footer-stack-btn-badge {
   min-width: 18px;
   padding: 1px 4px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   color: inherit;
   font-size: 0.65rem;
@@ -886,7 +886,7 @@
   font-size: 0.68rem;
   font-weight: 700;
   padding: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: none;
   border: none;
   color: var(--ink-muted);
@@ -902,7 +902,7 @@
   padding: 5px 10px;
   background: transparent;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--ink);
   font-size: 0.72rem;
   font-family: var(--font-body);
@@ -917,7 +917,7 @@
   padding: 0;
   background: transparent;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--ink);
 }
 
@@ -952,7 +952,7 @@
   margin-bottom: 6px;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-family: var(--font-body);
 }
 
@@ -974,7 +974,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   padding: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   border: none;
   background: none;
   color: var(--ink-muted);
@@ -1043,7 +1043,7 @@
   max-width: 400px;
   background: var(--paper);
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   pointer-events: none;
   word-break: break-word;
   line-height: 1.4;
@@ -1078,7 +1078,7 @@
 .cs-modal {
   background: var(--paper);
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 24px;
   width: 100%;
   max-width: 400px;
@@ -1111,7 +1111,7 @@
   padding: 10px 14px;
   background: var(--paper);
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -1132,7 +1132,7 @@
   background: transparent;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .cs-modal-preview-label {
@@ -1165,7 +1165,7 @@
   border: 1px solid var(--rule-strong);
   color: var(--ink);
   padding: 8px 16px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-size: 0.82rem;
   font-family: var(--font-body);
 }
@@ -1176,9 +1176,9 @@
 }
 
 .cs-btn--primary {
-  background: var(--ink);
+  background: var(--accent);
   border-color: var(--ink);
-  color: var(--paper);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 

@@ -1,61 +1,86 @@
 .home {
-  background: var(--paper);
+  background: transparent;
 }
 
 .tools-section {
-  padding: 24px 24px 48px;
+  padding: 72px 24px 40px;
 }
 
 .section-container {
-  max-width: 720px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
-.section-title {
+.section-kicker {
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--accent);
   margin-bottom: 8px;
 }
 
-.specimen-list {
-  display: flex;
-  flex-direction: column;
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 28px;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .about-section {
-  padding: 24px 24px 64px;
+  padding: 24px 24px 72px;
+}
+
+.about-panel {
+  padding: 36px;
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent-3) 16%, var(--paper-raised)), var(--paper-raised));
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-sm);
 }
 
 .about-text {
-  font-size: 0.95rem;
+  font-size: 1.02rem;
   color: var(--ink-secondary);
   line-height: 1.75;
   margin-bottom: 16px;
 }
 
 .about-meta {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: var(--ink-muted);
   letter-spacing: 0.04em;
 }
 
 .home-footer {
-  padding: 28px 24px;
-  border-top: 1px solid var(--rule);
+  padding: 28px 24px 40px;
   text-align: center;
 }
 
 .home-footer p {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: var(--ink-muted);
   line-height: 1.6;
 }
 
 .home-footer a {
-  color: var(--ink-secondary);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 900px) {
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
@@ -63,5 +88,13 @@
   .about-section {
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-panel {
+    padding: 24px;
   }
 }

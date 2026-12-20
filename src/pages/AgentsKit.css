@@ -65,13 +65,13 @@
   border-left: 2px solid var(--ink);
   background: var(--paper-raised);
   color: var(--ink);
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .ak-snippet {
   margin: 12px 0 16px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--paper);
 }
@@ -91,7 +91,7 @@
   border: 1px solid var(--rule-strong);
   color: var(--ink);
   padding: 4px 10px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-size: 0.75rem;
   font-family: var(--font-body);
 }

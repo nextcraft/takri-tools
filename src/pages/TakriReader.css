@@ -57,7 +57,7 @@
   width: 28px;
   height: 28px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--ink);
 }
@@ -70,7 +70,7 @@
   width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--ink);
   font-size: 0.85rem;
@@ -78,8 +78,8 @@
 }
 
 .tr-paste-btn.active {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .tr-paste-panel {
@@ -92,7 +92,7 @@
   min-height: 88px;
   padding: 10px 12px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-script-tak);
@@ -118,7 +118,7 @@
   width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--paper);
   color: var(--ink);
   font-size: 0.82rem;
@@ -141,7 +141,7 @@
   padding: 6px 0 8px;
   border: none;
   border-bottom: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--ink-secondary);
   font-size: 0.75rem;
@@ -189,7 +189,7 @@
   gap: 4px;
   padding: 12px;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--paper);
   text-align: left;
 }
@@ -239,7 +239,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: none;
   color: var(--ink-muted);
 }
@@ -257,7 +257,7 @@
   z-index: 25;
   padding: 8px 12px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--paper);
   color: var(--ink);
   font-size: 0.78rem;
@@ -314,7 +314,7 @@
 .tr-btn {
   padding: 8px 14px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--ink);
   font-size: 0.78rem;
@@ -322,9 +322,9 @@
 
 .tr-btn--primary,
 .tr-btn.active {
-  background: var(--ink);
+  background: var(--accent);
   border-color: var(--ink);
-  color: var(--paper);
+  color: var(--accent-ink);
 }
 
 .tr-btn--ghost {
@@ -358,7 +358,7 @@
   display: flex;
   gap: 14px;
   padding: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--rule);
@@ -368,7 +368,7 @@
   padding: 6px 0 8px;
   border: none;
   border-bottom: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--ink-secondary);
   font-size: 0.75rem;
@@ -394,7 +394,7 @@
 .tr-status-dot {
   width: 8px;
   height: 8px;
-  border-radius: 0;
+  border-radius: 50%;
   background: var(--ok);
 }
 
@@ -476,7 +476,7 @@
   gap: 6px;
   padding: 16px;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--paper);
   text-align: left;
 }
@@ -504,7 +504,7 @@
   color: var(--ink-muted);
   margin-bottom: 16px;
   padding: 10px 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--rule);
@@ -543,7 +543,7 @@
   padding: 12px 0 12px 16px;
   border-left: 2px solid var(--ink);
   background: transparent;
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .tr-takri-block {
@@ -580,7 +580,7 @@
   color: inherit;
   cursor: pointer;
   padding: 2px 4px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .tr-word:hover,
@@ -643,7 +643,7 @@
   margin: 20px 0 0;
   padding: 20px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--paper);
 }
 
@@ -699,7 +699,7 @@
 .tr-popup-btn {
   padding: 6px 12px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--ink);
   font-size: 0.75rem;
@@ -776,7 +776,7 @@
   gap: 4px;
   padding: 10px 12px;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--paper);
   text-align: left;
 }
@@ -868,7 +868,7 @@
   gap: 6px;
   padding: 6px 12px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--ink);
   font-size: 0.75rem;
@@ -887,7 +887,7 @@
 .tr-connection-badge {
   font-size: 0.62rem;
   padding: 0;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: none;
   color: var(--ink-muted);
 }
@@ -919,7 +919,7 @@
 .tr-grapheme-chip {
   padding: 2px 8px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--paper);
   font-family: var(--font-script-tak);
   font-size: 0.9rem;

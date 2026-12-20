@@ -2,7 +2,7 @@
   margin-top: 12px;
   padding: 12px 14px;
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--paper);
 }
 
@@ -58,7 +58,7 @@
   border: 1px solid var(--rule-strong);
   background: transparent;
   color: var(--ink);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 4px 10px;
   font: inherit;
   font-size: 0.78rem;

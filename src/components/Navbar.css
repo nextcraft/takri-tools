@@ -5,12 +5,13 @@
   right: 0;
   z-index: 100;
   padding: 0 24px;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule-strong);
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
+  backdrop-filter: blur(16px);
 }
 
 .navbar-inner {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
   height: var(--nav-h);
   display: flex;
@@ -27,29 +28,34 @@
 
 .navbar-brand-takri {
   font-family: var(--font-script-tak);
-  font-size: 1.35rem;
-  color: var(--ink);
+  font-size: 1.5rem;
+  color: var(--accent);
   line-height: 1;
 }
 
 .navbar-brand-text {
-  font-size: 1.05rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
   color: var(--ink);
 }
 
 .navbar-back {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--ink);
   margin-right: auto;
 }
 
 .navbar-theme {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 4px;
   margin-left: auto;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
 }
 
 .navbar-back + .navbar-theme {
@@ -59,20 +65,21 @@
 .navbar-theme-btn {
   border: none;
   background: none;
-  padding: 0 0 2px;
+  padding: 6px 12px;
+  border-radius: 999px;
   font-size: 0.82rem;
+  font-weight: 600;
   color: var(--ink-secondary);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
 }
 
 .navbar-theme-btn.is-current {
-  color: var(--ink);
-  border-bottom: 2px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .navbar-github {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -86,7 +93,7 @@
   }
 
   .navbar-brand-text {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 
   .navbar-github {

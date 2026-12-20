@@ -4,6 +4,58 @@ import { TAKRI_SNAP_FORMAL_NAME, TAKRI_SNAP_TITLE_TAKRI } from '../data/takri-sn
 import { UNICODE_VERSION, UNICODE_TAKRI_CHART_URL } from '../data/takri-mappings';
 import './Home.css';
 
+const TOOLS = [
+  {
+    to: '/transliterator',
+    title: 'Transliterator',
+    takriTitle: '𑚔𑚭𑚊𑚤𑚯',
+    description: 'Type Roman and read Devanagari beside Takri.',
+    accent: '#e23d2a',
+  },
+  {
+    to: '/practice-sheets',
+    title: 'Practice Sheets',
+    takriTitle: '𑚀𑚡𑚭𑚣𑚭𑚨',
+    description: 'Print worksheets for writing Takri with Devanagari beside each letter.',
+    accent: '#e8a317',
+  },
+  {
+    to: '/character-reference',
+    title: 'Character Reference',
+    takriTitle: '𑚦𑚤𑚶𑚘 𑚨𑚫𑚛𑚤𑚶𑚡',
+    description: 'Browse the Takri alphabet with Devanagari equivalents.',
+    accent: '#3b2a8c',
+  },
+  {
+    to: '/copy-studio',
+    title: 'Copy Studio',
+    takriTitle: '𑚔𑚭𑚊𑚤𑚯',
+    description: 'Compose Takri for design tools, with Devanagari for checking.',
+    accent: '#0f7a72',
+  },
+  {
+    to: '/reader',
+    title: 'Takri Reader',
+    takriTitle: '𑚏𑚫𑚛𑚤',
+    description: 'Read Takri texts with Roman and Devanagari support.',
+    accent: '#c2417a',
+  },
+  {
+    to: '/trainer',
+    title: TAKRI_SNAP_FORMAL_NAME,
+    takriTitle: TAKRI_SNAP_TITLE_TAKRI,
+    description: 'Match Takri letters and words with Devanagari.',
+    accent: '#d97706',
+  },
+  {
+    to: '/agents-kit',
+    title: 'Agents Kit',
+    takriTitle: '𑚔𑚭𑚊𑚤𑚯',
+    description: 'CLI, MCP, and skills so agents emit real Unicode Takri.',
+    accent: '#2563eb',
+  },
+];
+
 export default function Home() {
   return (
     <div className="home">
@@ -11,57 +63,20 @@ export default function Home() {
 
       <section className="tools-section">
         <div className="section-container">
-          <h2 className="section-title">Tools</h2>
-          <div className="specimen-list">
-            <ToolCard
-              to="/transliterator"
-              title="Transliterator"
-              takriTitle="𑚔𑚭𑚊𑚤𑚯"
-              description="Type Roman and read Devanagari beside Takri."
-            />
-            <ToolCard
-              to="/practice-sheets"
-              title="Practice Sheets"
-              takriTitle="𑚀𑚡𑚭𑚣𑚭𑚨"
-              description="Print worksheets for writing Takri with Devanagari beside each letter."
-            />
-            <ToolCard
-              to="/character-reference"
-              title="Character Reference"
-              takriTitle="𑚦𑚤𑚶𑚘 𑚨𑚫𑚛𑚤𑚶𑚡"
-              description="Browse the Takri alphabet with Devanagari equivalents."
-            />
-            <ToolCard
-              to="/copy-studio"
-              title="Copy Studio"
-              takriTitle="𑚔𑚭𑚊𑚤𑚯"
-              description="Compose Takri for design tools, with Devanagari for checking."
-            />
-            <ToolCard
-              to="/reader"
-              title="Takri Reader"
-              takriTitle="𑚏𑚫𑚛𑚤"
-              description="Read Takri texts with Roman and Devanagari support."
-            />
-            <ToolCard
-              to="/trainer"
-              title={TAKRI_SNAP_FORMAL_NAME}
-              takriTitle={TAKRI_SNAP_TITLE_TAKRI}
-              description="Match Takri letters with Devanagari."
-            />
-            <ToolCard
-              to="/agents-kit"
-              title="Agents Kit"
-              takriTitle="𑚔𑚭𑚊𑚤𑚯"
-              description="CLI, MCP, and skills so agents emit real Unicode Takri."
-            />
+          <p className="section-kicker">The suite</p>
+          <h2 className="section-title">Seven ways into the script</h2>
+          <div className="tool-grid">
+            {TOOLS.map((tool) => (
+              <ToolCard key={tool.to} {...tool} />
+            ))}
           </div>
         </div>
       </section>
 
       <section className="about-section">
-        <div className="section-container">
-          <h2 className="section-title">About Takri</h2>
+        <div className="section-container about-panel">
+          <p className="section-kicker">About Takri</p>
+          <h2 className="section-title">A hill script, still in motion</h2>
           <p className="about-text">
             Takri (𑚔𑚭𑚊𑚤𑚯) is a historical Brahmic script used for writing Dogri, Kangri,
             and other Pahari languages of northern India. Encoded in the Unicode block

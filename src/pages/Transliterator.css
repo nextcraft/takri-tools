@@ -44,7 +44,7 @@
   color: var(--ink-secondary);
   padding: 8px 0 10px;
   margin-bottom: -1px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-size: 0.88rem;
   font-family: var(--font-body);
 }
@@ -72,7 +72,7 @@
 .status-dot {
   width: 7px;
   height: 7px;
-  border-radius: 0;
+  border-radius: 50%;
   background: var(--ok);
 }
 
@@ -104,7 +104,7 @@
   padding: 14px 16px;
   background: var(--paper);
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 1rem;
@@ -137,7 +137,7 @@
 .output-panel {
   background: var(--paper);
   border: 1px solid var(--rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .panel-header {
@@ -170,7 +170,7 @@
   border: 1px solid var(--rule-strong);
   color: var(--ink);
   padding: 4px 10px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-size: 0.75rem;
   font-family: var(--font-body);
 }
@@ -234,7 +234,7 @@
 .reference-chart {
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 24px;
   margin-top: 12px;
   overflow-x: auto;
@@ -272,7 +272,7 @@
   padding: 8px 4px;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .chart-cell .roman {

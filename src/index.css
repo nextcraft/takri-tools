@@ -1,84 +1,103 @@
 /* ========================================
-   Takri Tools — Letterpress specimen
+   Takri Tools — Living Script
    ======================================== */
 
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --paper: #f3ead8;
-  --paper-raised: #ebe1cc;
-  --ink: #1a1612;
-  --ink-secondary: #4a4338;
-  --ink-muted: #746b5e;
-  --rule: #c3b79f;
-  --rule-strong: #1a1612;
-  --danger: #8a2f2f;
-  --ok: #2c5530;
+  --paper: #fff4e4;
+  --paper-raised: #ffffff;
+  --ink: #1b1230;
+  --ink-secondary: #4a3d63;
+  --ink-muted: #7a6b90;
+  --rule: #ead7c0;
+  --rule-strong: #1b1230;
+  --danger: #c4332a;
+  --ok: #0f7a72;
+
+  --accent: #e23d2a;
+  --accent-2: #e8a317;
+  --accent-3: #3b2a8c;
+  --accent-ink: #fff8ef;
+  --hero-a: #3b2a8c;
+  --hero-b: #e23d2a;
+  --hero-c: #e8a317;
+  --hero-ink: #fff8ef;
 
   --bg-primary: var(--paper);
   --bg-secondary: var(--paper-raised);
   --bg-elevated: var(--paper-raised);
-  --bg-glass: var(--paper);
+  --bg-glass: color-mix(in srgb, var(--paper-raised) 82%, transparent);
   --bg-glass-hover: var(--paper-raised);
-  --bg-glass-strong: var(--paper);
+  --bg-glass-strong: var(--paper-raised);
 
-  --accent-primary: var(--ink);
-  --accent-secondary: var(--ink);
-  --accent-light: var(--ink);
-  --accent-glow: transparent;
-  --accent-glow-strong: transparent;
+  --accent-primary: var(--accent);
+  --accent-secondary: var(--accent-3);
+  --accent-light: var(--accent-2);
+  --accent-glow: color-mix(in srgb, var(--accent) 35%, transparent);
+  --accent-glow-strong: color-mix(in srgb, var(--accent-2) 45%, transparent);
 
   --text-primary: var(--ink);
   --text-secondary: var(--ink-secondary);
   --text-muted: var(--ink-muted);
-  --text-accent: var(--ink);
+  --text-accent: var(--accent);
 
-  --devanagari-color: #3a3228;
+  --devanagari-color: #5a2d82;
   --takri-color: var(--ink);
 
   --border-subtle: var(--rule);
-  --border-medium: var(--rule-strong);
-  --border-accent: var(--rule-strong);
+  --border-medium: color-mix(in srgb, var(--ink) 18%, var(--rule));
+  --border-accent: var(--accent);
 
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
 
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
-  --shadow-glow: none;
-  --shadow-glow-strong: none;
+  --shadow-sm: 0 8px 24px color-mix(in srgb, var(--ink) 8%, transparent);
+  --shadow-md: 0 16px 40px color-mix(in srgb, var(--ink) 12%, transparent);
+  --shadow-lg: 0 28px 70px color-mix(in srgb, var(--ink) 16%, transparent);
+  --shadow-glow: 0 0 40px var(--accent-glow);
+  --shadow-glow-strong: 0 0 70px var(--accent-glow-strong);
 
-  --transition-fast: 0.12s ease;
-  --transition-normal: 0.2s ease;
-  --transition-slow: 0.35s ease;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.45s ease;
 
-  --font-body: 'Libre Baskerville', 'Times New Roman', Times, serif;
+  --font-display: 'Fraunces', 'Times New Roman', serif;
+  --font-body: 'Outfit', 'Segoe UI', sans-serif;
   --font-script-dev: 'Noto Sans Devanagari', sans-serif;
   --font-script-tak: 'Noto Sans Takri', sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-  --nav-h: 56px;
+  --nav-h: 68px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --paper: #2a2824;
-    --paper-raised: #33302b;
-    --ink: #ece6d8;
-    --ink-secondary: #c9c0ae;
-    --ink-muted: #9a9182;
-    --rule: #5a5448;
-    --rule-strong: #ece6d8;
-    --danger: #e0a0a0;
-    --ok: #9dcaa0;
+    --paper: #120c1c;
+    --paper-raised: #1d152b;
+    --ink: #fff4e4;
+    --ink-secondary: #d7c6e8;
+    --ink-muted: #a894bc;
+    --rule: #3a2d4d;
+    --rule-strong: #fff4e4;
+    --danger: #ff8a7a;
+    --ok: #5ed0c6;
 
-    --devanagari-color: #d4cbb8;
+    --accent: #ff6b4a;
+    --accent-2: #f0c14a;
+    --accent-3: #9b8cff;
+    --accent-ink: #1b1230;
+    --hero-a: #24164a;
+    --hero-b: #7a1f2b;
+    --hero-c: #8a5a12;
+    --hero-ink: #fff4e4;
+
+    --devanagari-color: #e0c4ff;
     --takri-color: var(--ink);
   }
 }
@@ -86,17 +105,26 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --paper: #2a2824;
-  --paper-raised: #33302b;
-  --ink: #ece6d8;
-  --ink-secondary: #c9c0ae;
-  --ink-muted: #9a9182;
-  --rule: #5a5448;
-  --rule-strong: #ece6d8;
-  --danger: #e0a0a0;
-  --ok: #9dcaa0;
+  --paper: #120c1c;
+  --paper-raised: #1d152b;
+  --ink: #fff4e4;
+  --ink-secondary: #d7c6e8;
+  --ink-muted: #a894bc;
+  --rule: #3a2d4d;
+  --rule-strong: #fff4e4;
+  --danger: #ff8a7a;
+  --ok: #5ed0c6;
 
-  --devanagari-color: #d4cbb8;
+  --accent: #ff6b4a;
+  --accent-2: #f0c14a;
+  --accent-3: #9b8cff;
+  --accent-ink: #1b1230;
+  --hero-a: #24164a;
+  --hero-b: #7a1f2b;
+  --hero-c: #8a5a12;
+  --hero-ink: #fff4e4;
+
+  --devanagari-color: #e0c4ff;
   --takri-color: var(--ink);
 }
 
@@ -117,7 +145,10 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: var(--paper);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--accent-3) 18%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+    var(--paper);
   color: var(--ink);
   min-height: 100vh;
   line-height: 1.6;
@@ -128,10 +159,15 @@ body {
   position: relative;
 }
 
+h1:not([lang]),
+h2,
+.section-title {
+  font-family: var(--font-display);
+}
+
 a {
   color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  text-decoration: none;
 }
 
 button,
@@ -144,18 +180,18 @@ select {
 
 button {
   cursor: pointer;
-  border: 1px solid var(--rule-strong);
-  background: transparent;
-  border-radius: 0;
+  border: 1px solid var(--border-medium);
+  background: var(--paper-raised);
+  border-radius: var(--radius-sm);
   color: var(--ink);
 }
 
 input[type="text"],
 input[type="search"],
 textarea {
-  border: 1px solid var(--rule-strong);
-  border-radius: 0;
-  background: var(--paper);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--paper-raised);
   color: var(--ink);
 }
 
@@ -186,16 +222,17 @@ label.field-caption {
   bottom: 28px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: var(--paper);
-  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  border: 1px solid var(--border-medium);
   color: var(--ink);
   padding: 10px 18px;
-  border-radius: 0;
+  border-radius: 999px;
   font-size: 0.85rem;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-normal), transform var(--transition-normal);
   z-index: 1000;
+  box-shadow: var(--shadow-md);
 }
 
 .toast.show {
@@ -213,11 +250,12 @@ label.field-caption {
 
 ::-webkit-scrollbar-thumb {
   background: var(--rule);
+  border-radius: 999px;
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
