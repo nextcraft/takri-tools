@@ -275,7 +275,7 @@ export default function GlyphTrainer() {
               )}
 
               <button type="button" className="trainer-btn trainer-btn--primary trainer-start-btn" onClick={handleStart}>
-                Let&apos;s go 🎮
+                Start
               </button>
             </div>
           </div>
@@ -375,7 +375,6 @@ export default function GlyphTrainer() {
                     disabled={isLocked}
                     aria-label="NAH — fake pair"
                   >
-                    <span className="trainer-action-emoji">✕</span>
                     <span className="trainer-action-label">NAH</span>
                   </button>
                   <button
@@ -385,7 +384,6 @@ export default function GlyphTrainer() {
                     disabled={isLocked}
                     aria-label="YEP — they match"
                   >
-                    <span className="trainer-action-emoji">♥</span>
                     <span className="trainer-action-label">YEP</span>
                   </button>
                 </div>

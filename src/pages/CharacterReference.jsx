@@ -306,7 +306,9 @@ export default function CharacterReference() {
         </header>
 
         <div className="ref-search-wrapper">
+          <label className="field-caption" htmlFor="ref-search">Search</label>
           <input
+            id="ref-search"
             type="search"
             className="ref-search"
             placeholder="Search by Roman, Devanagari, Takri, name, or Unicode (e.g. ka, क, 1168A)…"

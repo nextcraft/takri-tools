@@ -1,17 +1,17 @@
 .spelling-row {
   margin-top: 12px;
   padding: 12px 14px;
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-md, 12px);
-  background: var(--bg-elevated);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--paper);
 }
 
 .spelling-row-title {
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   margin-bottom: 8px;
 }
 
@@ -43,7 +43,7 @@
   content: '→';
   font-family: var(--font-body);
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   margin-right: 8px;
 }
 
@@ -51,20 +51,15 @@
   flex: 1 1 180px;
   font-size: 0.82rem;
   line-height: 1.4;
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
 }
 
 .spelling-apply {
-  border: 1px solid var(--border-accent);
-  background: var(--accent-glow);
-  color: var(--accent-primary);
-  border-radius: 999px;
-  padding: 4px 12px;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 0;
+  padding: 4px 10px;
   font: inherit;
   font-size: 0.78rem;
-  cursor: pointer;
-}
-
-.spelling-apply:hover {
-  background: var(--accent-glow-strong);
 }

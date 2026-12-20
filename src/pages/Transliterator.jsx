@@ -186,13 +186,13 @@ export default function Transliterator() {
             className={`mode-btn ${mode === 'api' ? 'active' : ''}`}
             onClick={() => handleModeChange('api')}
           >
-            ⚡ API Mode
+            API Mode
           </button>
           <button
             className={`mode-btn ${mode === 'offline' ? 'active' : ''}`}
             onClick={() => handleModeChange('offline')}
           >
-            📴 Offline Mode
+            Offline Mode
           </button>
         </div>
 

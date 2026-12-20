@@ -1,10 +1,7 @@
-/* ========================================
-   Practice Sheets Page Styles
-   ======================================== */
-
 .practice-page {
-  padding-top: 80px;
+  padding-top: calc(var(--nav-h) + 16px);
   min-height: 100vh;
+  background: var(--paper);
 }
 
 .practice-container {
@@ -13,26 +10,25 @@
   padding: 32px 24px 64px;
 }
 
-/* --- Header --- */
 .practice-header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .practice-header h1 {
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .practice-header p {
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
   font-size: 0.95rem;
   margin-top: 6px;
 }
 
-/* --- Layout --- */
 .practice-layout {
   display: grid;
   grid-template-columns: 380px 1fr;
@@ -46,22 +42,20 @@
   }
 }
 
-/* --- Config Panel --- */
 .config-panel {
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
   padding: 24px;
   position: sticky;
-  top: 80px;
+  top: calc(var(--nav-h) + 16px);
 }
 
 .config-title {
   font-size: 1rem;
   font-weight: 700;
   margin-bottom: 20px;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .config-section {
@@ -69,11 +63,11 @@
 }
 
 .config-section h3 {
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-secondary);
+  color: var(--ink-muted);
   margin-bottom: 10px;
 }
 
@@ -95,23 +89,18 @@
 
 .text-btn {
   font-size: 0.72rem;
-  color: var(--accent-primary);
+  color: var(--ink);
   background: none;
   border: none;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  padding: 2px 6px;
-  border-radius: 4px;
-  transition: background var(--transition-fast);
+  padding: 2px 0;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
-.text-btn:hover {
-  background: var(--accent-glow);
-}
-
-/* --- Checkbox Grid --- */
 .checkbox-grid {
   display: flex;
   flex-direction: column;
@@ -122,24 +111,18 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
+  padding: 6px 0;
+  border-radius: 0;
   cursor: pointer;
-  transition: background var(--transition-fast);
-  border: 1px solid transparent;
-}
-
-.checkbox-item:hover {
-  background: var(--bg-elevated);
+  border: none;
 }
 
 .checkbox-item.checked {
-  background: var(--accent-glow);
-  border-color: var(--border-accent);
+  background: transparent;
 }
 
 .checkbox-item input[type="checkbox"] {
-  accent-color: var(--accent-primary);
+  accent-color: var(--ink);
   width: 15px;
   height: 15px;
 }
@@ -147,19 +130,17 @@
 .checkbox-label {
   flex: 1;
   font-size: 0.85rem;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .checkbox-count {
   font-size: 0.72rem;
-  color: var(--text-muted);
-  background: var(--bg-elevated);
-  padding: 1px 7px;
-  border-radius: 999px;
-  font-weight: 600;
+  color: var(--ink-muted);
+  background: none;
+  padding: 0;
+  border-radius: 0;
 }
 
-/* --- Slider --- */
 .slider-row {
   display: flex;
   align-items: center;
@@ -168,35 +149,17 @@
 
 .slider {
   flex: 1;
-  -webkit-appearance: none;
-  appearance: none;
-  height: 4px;
-  background: var(--bg-elevated);
-  border-radius: 2px;
-  outline: none;
-}
-
-.slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-  cursor: pointer;
-  border: 2px solid var(--bg-primary);
-  box-shadow: 0 0 8px rgba(240, 165, 0, 0.3);
+  accent-color: var(--ink);
 }
 
 .slider-value {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--accent-primary);
+  color: var(--ink);
   min-width: 24px;
   text-align: center;
 }
 
-/* --- Radio Group --- */
 .radio-group {
   display: flex;
   flex-direction: column;
@@ -212,51 +175,35 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
+  padding: 6px 0;
+  border-radius: 0;
   cursor: pointer;
-  transition: background var(--transition-fast);
-  border: 1px solid transparent;
+  border: none;
   font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.radio-item:hover {
-  background: var(--bg-elevated);
+  color: var(--ink-secondary);
 }
 
 .radio-item.active {
-  background: var(--accent-glow);
-  border-color: var(--border-accent);
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .radio-item input[type="radio"] {
-  accent-color: var(--accent-primary);
+  accent-color: var(--ink);
 }
 
-/* --- Generate Button --- */
 .generate-btn {
   width: 100%;
-  padding: 14px 24px;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  color: #000;
+  padding: 12px 24px;
+  background: var(--ink);
+  color: var(--paper);
   font-size: 1rem;
   font-weight: 700;
-  border: none;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: all var(--transition-fast);
+  border: 1px solid var(--ink);
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 20px rgba(240, 165, 0, 0.3);
-}
-
-.generate-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 28px rgba(240, 165, 0, 0.4);
 }
 
 .generate-btn:disabled {
@@ -268,8 +215,8 @@
   display: inline-block;
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(0, 0, 0, 0.2);
-  border-top-color: #000;
+  border: 2px solid color-mix(in srgb, var(--paper) 40%, transparent);
+  border-top-color: var(--paper);
   border-radius: 50%;
   animation: spin 0.6s linear infinite;
 }
@@ -281,16 +228,14 @@
 .config-warning {
   margin-top: 8px;
   font-size: 0.78rem;
-  color: #f87171;
+  color: var(--danger);
   text-align: center;
 }
 
-/* --- Preview Panel --- */
 .preview-panel {
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
   padding: 24px;
 }
 
@@ -298,45 +243,45 @@
   font-size: 1rem;
   font-weight: 700;
   margin-bottom: 16px;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .preview-sheet {
-  background: #faf8f4;
-  border-radius: var(--radius-md);
+  background: #f7f1e4;
+  border: 1px solid #c3b79f;
+  border-radius: 0;
   padding: 20px;
   min-height: 300px;
-  color: #1a1a1a;
+  color: #1a1612;
 }
 
 .preview-sheet-header {
   text-align: center;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #e0ddd5;
+  border-bottom: 1px solid #c3b79f;
 }
 
 .preview-sheet-title {
   display: block;
   font-size: 1rem;
   font-weight: 700;
-  color: #2a2a2a;
+  color: #1a1612;
   margin-bottom: 4px;
 }
 
 .preview-sheet-subtitle {
   font-size: 0.72rem;
-  color: #888;
+  color: #746b5e;
 }
 
 .preview-empty {
   text-align: center;
   padding: 40px 0;
-  color: #aaa;
+  color: #746b5e;
   font-size: 0.9rem;
 }
 
-/* --- Preview Rows --- */
 .preview-rows {
   display: flex;
   flex-direction: column;
@@ -344,7 +289,7 @@
 }
 
 .preview-row {
-  border-bottom: 1px solid #e8e5de;
+  border-bottom: 1px solid #c3b79f;
   padding-bottom: 8px;
 }
 
@@ -353,28 +298,28 @@
   align-items: center;
   gap: 12px;
   padding: 4px 8px;
-  background: #f0ebe0;
-  border-radius: 6px;
-  border-left: 3px solid #d4910a;
+  background: #ebe1cc;
+  border-radius: 0;
+  border-left: 2px solid #1a1612;
   margin-bottom: 6px;
 }
 
 .preview-takri {
-  font-family: 'Noto Sans Takri', sans-serif;
+  font-family: var(--font-script-tak);
   font-size: 1.6rem;
-  color: #4a2c82;
+  color: #1a1612;
 }
 
 .preview-dev {
-  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-family: var(--font-script-dev);
   font-size: 1.2rem;
-  color: #1a6cb0;
+  color: #3a3228;
 }
 
 .preview-roman {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: #888;
+  color: #746b5e;
 }
 
 .preview-practice {
@@ -385,23 +330,34 @@
 .preview-practice-cell {
   width: 36px;
   height: 32px;
-  border: 1px dashed #d0cdc5;
-  border-radius: 4px;
+  border: 1px dashed #c3b79f;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .preview-guide-char {
-  font-family: 'Noto Sans Takri', sans-serif;
+  font-family: var(--font-script-tak);
   font-size: 1.1rem;
-  color: rgba(0, 0, 0, 0.1);
+  color: rgba(26, 22, 18, 0.12);
 }
 
 .preview-more {
   text-align: center;
   padding: 12px 0;
   font-size: 0.8rem;
-  color: #aaa;
+  color: #746b5e;
   font-style: italic;
+}
+
+.practice-page input[type="text"],
+.practice-page input[type="search"],
+.practice-page textarea,
+.practice-page select {
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 10px;
 }

@@ -292,7 +292,7 @@ export default function PracticeSheets() {
       <div className="practice-container">
         {/* Header */}
         <header className="practice-header">
-          <h1>📝 Takri Practice Sheets</h1>
+          <h1>Takri Practice Sheets</h1>
           <p>Generate printable PDFs for learning Takri alphabet with Devanagari associations</p>
         </header>
 
@@ -391,7 +391,7 @@ export default function PracticeSheets() {
                   Generating…
                 </>
               ) : (
-                <>📄 Download PDF</>
+                <>Download PDF</>
               )}
             </button>
 

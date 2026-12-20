@@ -1,65 +1,105 @@
 /* ========================================
-   Takri Tools — Global Design System
+   Takri Tools — Letterpress specimen
    ======================================== */
 
-/* --- CSS Custom Properties (Design Tokens) --- */
-:root {
-  /* Background */
-  --bg-primary: #0a0a10;
-  --bg-secondary: #111118;
-  --bg-elevated: #1a1a24;
-  --bg-glass: rgba(22, 22, 32, 0.65);
-  --bg-glass-hover: rgba(32, 32, 48, 0.75);
-  --bg-glass-strong: rgba(22, 22, 32, 0.85);
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
 
-  /* Accent — warm amber/gold */
-  --accent-primary: #f0a500;
-  --accent-secondary: #d4910a;
-  --accent-light: #ffd966;
-  --accent-glow: rgba(240, 165, 0, 0.12);
-  --accent-glow-strong: rgba(240, 165, 0, 0.25);
+  --paper: #f3ead8;
+  --paper-raised: #ebe1cc;
+  --ink: #1a1612;
+  --ink-secondary: #4a4338;
+  --ink-muted: #746b5e;
+  --rule: #c3b79f;
+  --rule-strong: #1a1612;
+  --danger: #8a2f2f;
+  --ok: #2c5530;
 
-  /* Text */
-  --text-primary: #eaeaf0;
-  --text-secondary: #9d9db0;
-  --text-muted: #5c5c72;
-  --text-accent: #f0a500;
+  --bg-primary: var(--paper);
+  --bg-secondary: var(--paper-raised);
+  --bg-elevated: var(--paper-raised);
+  --bg-glass: var(--paper);
+  --bg-glass-hover: var(--paper-raised);
+  --bg-glass-strong: var(--paper);
 
-  /* Script output colours */
-  --devanagari-color: #7dd3fc;
-  --takri-color: #a78bfa;
+  --accent-primary: var(--ink);
+  --accent-secondary: var(--ink);
+  --accent-light: var(--ink);
+  --accent-glow: transparent;
+  --accent-glow-strong: transparent;
 
-  /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-medium: rgba(255, 255, 255, 0.1);
-  --border-accent: rgba(240, 165, 0, 0.25);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-muted);
+  --text-accent: var(--ink);
 
-  /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --devanagari-color: #3a3228;
+  --takri-color: var(--ink);
 
-  /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.45);
-  --shadow-glow: 0 0 40px rgba(240, 165, 0, 0.08);
-  --shadow-glow-strong: 0 0 60px rgba(240, 165, 0, 0.15);
+  --border-subtle: var(--rule);
+  --border-medium: var(--rule-strong);
+  --border-accent: var(--rule-strong);
 
-  /* Transition */
-  --transition-fast: 0.18s ease;
-  --transition-normal: 0.3s ease;
-  --transition-slow: 0.5s ease;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
 
-  /* Typography */
-  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-glow: none;
+  --shadow-glow-strong: none;
+
+  --transition-fast: 0.12s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.35s ease;
+
+  --font-body: 'Libre Baskerville', 'Times New Roman', Times, serif;
   --font-script-dev: 'Noto Sans Devanagari', sans-serif;
   --font-script-tak: 'Noto Sans Takri', sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --nav-h: 56px;
 }
 
-/* --- Reset & Base --- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --paper: #2a2824;
+    --paper-raised: #33302b;
+    --ink: #ece6d8;
+    --ink-secondary: #c9c0ae;
+    --ink-muted: #9a9182;
+    --rule: #5a5448;
+    --rule-strong: #ece6d8;
+    --danger: #e0a0a0;
+    --ok: #9dcaa0;
+
+    --devanagari-color: #d4cbb8;
+    --takri-color: var(--ink);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #2a2824;
+  --paper-raised: #33302b;
+  --ink: #ece6d8;
+  --ink-secondary: #c9c0ae;
+  --ink-muted: #9a9182;
+  --rule: #5a5448;
+  --rule-strong: #ece6d8;
+  --danger: #e0a0a0;
+  --ok: #9dcaa0;
+
+  --devanagari-color: #d4cbb8;
+  --takri-color: var(--ink);
+}
+
 *,
 *::before,
 *::after {
@@ -77,45 +117,58 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  background: var(--paper);
+  color: var(--ink);
   min-height: 100vh;
   line-height: 1.6;
   overflow-x: hidden;
 }
 
-/* Subtle animated gradient background */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 60% 50% at 20% 10%, rgba(240, 165, 0, 0.03) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 60% at 80% 90%, rgba(167, 139, 250, 0.03) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(125, 211, 252, 0.015) 0%, transparent 60%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 #root {
   position: relative;
-  z-index: 1;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
-button {
-  cursor: pointer;
-  border: none;
-  background: none;
+button,
+input,
+textarea,
+select {
   font-family: inherit;
   color: inherit;
 }
 
-/* --- Utility --- */
+button {
+  cursor: pointer;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  border-radius: 0;
+  color: var(--ink);
+}
+
+input[type="text"],
+input[type="search"],
+textarea {
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.field-caption,
+label.field-caption {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -128,23 +181,21 @@ button {
   border: 0;
 }
 
-/* --- Toast notification --- */
 .toast {
   position: fixed;
   bottom: 28px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-accent);
-  color: var(--text-primary);
-  padding: 10px 24px;
-  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  padding: 10px 18px;
+  border-radius: 0;
   font-size: 0.85rem;
   opacity: 0;
   pointer-events: none;
-  transition: all var(--transition-normal);
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
   z-index: 1000;
-  box-shadow: var(--shadow-md);
 }
 
 .toast.show {
@@ -152,9 +203,8 @@ button {
   transform: translateX(-50%) translateY(0);
 }
 
-/* --- Scrollbar --- */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -162,16 +212,16 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
+  background: var(--rule);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-/* Selection */
 ::selection {
-  background: var(--accent-glow-strong);
-  color: var(--text-primary);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

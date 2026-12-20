@@ -109,7 +109,7 @@ export default function TrainerResults({
 
       <div className="trainer-results-actions">
         <button type="button" className="trainer-btn trainer-btn--primary" onClick={onPlayAgain}>
-          Again! 🔁
+          Play again
         </button>
         <button type="button" className="trainer-btn trainer-btn--ghost" onClick={onLobby}>
           Change deck

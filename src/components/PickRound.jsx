@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { graphemes } from '../lib/script-utils';
 import './PickRound.css';
 
 export default function PickRound({
@@ -33,7 +34,9 @@ export default function PickRound({
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.2 }}
       >
-        <span className="pick-choice-glyph">{round.leftChar.takri}</span>
+        <span className={`pick-choice-glyph ${graphemes(round.leftChar.takri).length > 2 ? 'pick-choice-glyph--word' : ''}`}>
+          {round.leftChar.takri}
+        </span>
       </motion.button>
 
       <motion.div
@@ -65,7 +68,9 @@ export default function PickRound({
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.2 }}
       >
-        <span className="pick-choice-glyph">{round.rightChar.takri}</span>
+        <span className={`pick-choice-glyph ${graphemes(round.rightChar.takri).length > 2 ? 'pick-choice-glyph--word' : ''}`}>
+          {round.rightChar.takri}
+        </span>
       </motion.button>
     </div>
   );

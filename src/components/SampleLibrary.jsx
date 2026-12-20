@@ -103,7 +103,9 @@ export default function SampleLibrary({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
           >
+            <label className="field-caption" htmlFor="tr-paste-input">Paste Takri</label>
             <textarea
+              id="tr-paste-input"
               className="tr-paste-input"
               placeholder="Paste Takri text here…"
               value={pasteDraft}
@@ -123,7 +125,9 @@ export default function SampleLibrary({
       </AnimatePresence>
 
       <div className="tr-library-filters">
+        <label className="field-caption" htmlFor="tr-search">Search</label>
         <input
+          id="tr-search"
           type="search"
           className="tr-search"
           placeholder="Search titles, meanings, Roman…"

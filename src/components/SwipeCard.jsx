@@ -1,5 +1,6 @@
 import { useRef, useEffect, useCallback, useState } from 'react';
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
+import { graphemes } from '../lib/script-utils';
 import './SwipeCard.css';
 
 const SWIPE_THRESHOLD = 120;
@@ -87,13 +88,12 @@ export default function SwipeCard({
       }
       transition={{ type: 'spring', stiffness: 320, damping: 26 }}
     >
-      <div className="swipe-card-sparkle swipe-card-sparkle--a" aria-hidden>✦</div>
-      <div className="swipe-card-sparkle swipe-card-sparkle--b" aria-hidden>★</div>
-
       <div className="swipe-card-body">
         <div className="swipe-card-prompt">
           <span className="swipe-card-prompt-tag">Takri</span>
-          <span className="swipe-card-takri">{card.promptChar.takri}</span>
+          <span className={`swipe-card-takri ${graphemes(card.promptChar.takri).length > 2 ? 'swipe-card-takri--word' : ''}`}>
+            {card.promptChar.takri}
+          </span>
           {card.promptChar.name && (
             <span className="swipe-card-name">{card.promptChar.name}</span>
           )}
