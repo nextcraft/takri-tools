@@ -31,6 +31,11 @@ export default function TrainerResults({
   };
 
   const handleOpenChar = (glyph) => {
+    if (glyph.sectionId === 'words') {
+      savePracticeSheetsImport({ groupIds: ['words'], title: `${TAKRI_SNAP_FORMAL_NAME} review` });
+      navigate('/practice-sheets');
+      return;
+    }
     const code = glyph.code?.replace(/^U\+/i, '');
     if (code) navigate(`/character-reference?char=${code}`);
   };

@@ -1,6 +1,6 @@
 /**
- * Split text into grapheme clusters using Intl.Segmenter.
- * Defaults to Takri locale for conjunct-safe character boundaries.
+ * Grapheme clusters come from the Unicode 18 cluster walk in
+ * packages/takri/src/graphemes.js, re-exported by @nextcraft/takri.
  */
 export { COPY_STUDIO_IMPORT_KEY } from './tool-bridge';
 export { graphemes } from '@nextcraft/takri';

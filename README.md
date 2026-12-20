@@ -19,7 +19,7 @@ This project aims to create practical digital tools that make it easier to produ
 | Tool | Status | Description |
 |------|--------|-------------|
 | ⚡ **[Transliterator](#transliterator)** | ✅ Live | Type Roman text → see Devanagari & Takri side by side |
-| 📝 **[Practice Sheets](#practice-sheets)** | ✅ Live | Generate printable PDF worksheets for learning Takri alphabet |
+| 📝 **[Practice Sheets](#practice-sheets)** | ✅ Live | Generate printable PDF worksheets for learning Takri letters and library words |
 | 📖 **[Character Reference](#character-reference)** | ✅ Live | Browse the full Takri Unicode block with search and copy |
 | 📋 **[Copy Studio](#copy-studio)** | ✅ Live | Compose Takri text for design tools — per-word edit, granular copy, PNG export |
 | 📚 **[Takri Reader](#takri-reader)** | ✅ Live | Read Takri with Roman & Devanagari — curated texts library and paste-to-decode |
@@ -40,7 +40,7 @@ Type in **Roman script** (Aksharamukha Readable scheme) and instantly see the ou
 
 Generate **printable PDF worksheets** for learning to write Takri characters:
 
-- Select which character groups to practice (vowels, consonant rows, numerals)
+- Select which character groups to practice (vowels, consonant rows, numerals, and a Words group drawn from the Reader library)
 - Configure number of practice rows per character
 - Choose display mode (Takri only, Takri + Devanagari, Takri + Devanagari + Roman)
 - Live preview before downloading
@@ -63,7 +63,7 @@ A **staging workspace** for design tools like Canva and Adobe Express:
 
 - Type multi-line Roman text with instant Devanagari and Takri preview at adjustable size (24–96px)
 - Edit individual words without retyping the whole sentence
-- Copy at sentence, line, word, or grapheme granularity (grapheme-safe via `Intl.Segmenter`)
+- Copy at sentence, line, word, or grapheme granularity (Unicode 18 cluster walk in `packages/takri/src/graphemes.js`)
 - Download PNG renders of words or lines when live text paste fails (Noto Sans Takri)
 - Spelling notes under the Takri preview, with Apply writing only the Takri text
 - Offline engine for instant feedback + optional API refinement for complex conjuncts
@@ -92,8 +92,8 @@ A **Tinder-style swipe game** for learning Takri letter recognition:
 - **Play styles**: **Swipe** (YEP/NAH) or **Pick** (choose the matching Takri from two options)
 - **Blitz mode**: 45-second clock; streak multipliers boost score; every 5-streak earns +3 bonus seconds (cap 60s)
 - **Flow mode**: same cards with no timer — end when you’re ready
-- **Decks**: core letters, vowels, consonants, numerals; optional vowel signs & special consonants
-- **Results**: accuracy, best streak, weak-glyphs list with links to Character Reference and Practice Sheets
+- **Decks**: core letters, vowels, consonants, numerals, and a Words deck of Reader library words; optional vowel signs & special consonants
+- **Results**: accuracy, best streak, weak-glyphs list with links to Character Reference and Practice Sheets (weak words open the Words group)
 - Progress saved in `localStorage` (best scores, per-glyph hit/miss stats)
 
 ---

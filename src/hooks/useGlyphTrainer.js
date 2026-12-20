@@ -123,7 +123,9 @@ export default function useGlyphTrainer() {
     });
 
     if (pool.length < 4) {
-      showToast('Need at least 4 characters in deck');
+      showToast(activePreset.id === 'words'
+        ? 'Need at least 4 words in deck'
+        : 'Need at least 4 characters in deck');
       return;
     }
 
@@ -161,7 +163,7 @@ export default function useGlyphTrainer() {
         });
       }, 1000);
     }
-  }, [activePreset.groupIds, includeAdvanced, gameMode, playStyle, clearTimer, fillQueue]);
+  }, [activePreset.groupIds, activePreset.id, includeAdvanced, gameMode, playStyle, clearTimer, fillQueue]);
 
   useEffect(() => () => clearTimer(), [clearTimer]);
 

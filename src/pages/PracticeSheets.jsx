@@ -4,6 +4,7 @@ import { jsPDF } from 'jspdf';
 import {
   VOWELS, CONSONANT_GROUPS, NUMERALS, ALL_CONSONANTS, UNICODE_VERSION,
 } from '../data/takri-mappings';
+import { PRACTICE_WORD_ITEMS } from '../data/practice-words';
 import { showToast } from '../lib/script-utils';
 import { consumePracticeSheetsImport } from '../lib/tool-bridge';
 import './PracticeSheets.css';
@@ -22,6 +23,7 @@ const CHAR_GROUPS = [
   { id: 'numerals', label: 'Numerals (अंक)', chars: NUMERALS.map(n => ({
     takri: n.takri, devanagari: n.devanagari, roman: String(n.value), name: `Digit ${n.value}`,
   })) },
+  { id: 'words', label: 'Words', chars: PRACTICE_WORD_ITEMS },
 ];
 
 const DISPLAY_MODES = [
@@ -96,13 +98,18 @@ async function generatePDF({ selectedGroups, reps, displayMode, paperSize }) {
 
   if (chars.length === 0) return null;
 
-  const rowH = 10; // height of each row in mm
+  const letterRowH = 10; // height of each letter row in mm
+  const wordRowH = 12; // words need a little more height so the canvas image stays readable
   const headerH = 12;
   let lastGroup = '';
 
   for (const char of chars) {
+    const isWord = char.kind === 'word';
+    const rowH = isWord ? wordRowH : letterRowH;
+    const ruleH = isWord && char.rule ? 5 : 0;
+
     // Check page break
-    const neededH = (char.groupLabel !== lastGroup ? headerH : 0) + rowH * (1 + reps);
+    const neededH = (char.groupLabel !== lastGroup ? headerH : 0) + rowH * (1 + reps) + ruleH;
     if (curY + neededH > paper.height - margin) {
       doc.addPage();
       curY = margin;
@@ -120,7 +127,7 @@ async function generatePDF({ selectedGroups, reps, displayMode, paperSize }) {
     }
 
     // Character header row — Takri char (large) | Devanagari | Roman
-    const cellW = 14;
+    const cellW = isWord ? 22 : 14;
     const charRowY = curY;
 
     // Draw background for the header
@@ -131,14 +138,14 @@ async function generatePDF({ selectedGroups, reps, displayMode, paperSize }) {
     doc.setFillColor(240, 165, 0);
     doc.rect(margin, charRowY, 1.5, rowH, 'F');
 
-    // Takri character (large, rendered as image)
+    // Takri character or word (rendered as image — jsPDF cannot draw Takri with built-in fonts)
     let xPos = margin + 4;
-    const takImgW = addTextImage(doc, char.takri, "'Noto Sans Takri', sans-serif", 14, xPos, charRowY, rowH, '#4a2c82');
+    const takImgW = addTextImage(doc, char.takri, "'Noto Sans Takri', sans-serif", isWord ? 12 : 14, xPos, charRowY, rowH, '#4a2c82');
     xPos += Math.max(takImgW, cellW);
 
     // Devanagari equivalent
-    if (displayMode !== 'takri-only') {
-      const devImgW = addTextImage(doc, char.devanagari, "'Noto Sans Devanagari', sans-serif", 12, xPos, charRowY, rowH, '#1a6cb0');
+    if (displayMode !== 'takri-only' && char.devanagari) {
+      const devImgW = addTextImage(doc, char.devanagari, "'Noto Sans Devanagari', sans-serif", isWord ? 11 : 12, xPos, charRowY, rowH, '#1a6cb0');
       xPos += Math.max(devImgW, cellW);
     }
 
@@ -149,28 +156,43 @@ async function generatePDF({ selectedGroups, reps, displayMode, paperSize }) {
       doc.setTextColor(100, 100, 100);
       doc.text(char.roman || '', xPos, charRowY + rowH * 0.6);
       doc.setTextColor(0, 0, 0);
-      xPos += cellW;
+      xPos += isWord
+        ? Math.max(cellW, doc.getTextWidth(char.roman || '') + 2)
+        : cellW;
     }
 
-    // Practice cells — light gray guide characters
-    const practiceStartX = Math.max(xPos + 2, margin + 50);
-    const practiceCellW = (margin + pageW - practiceStartX) / 8; // 8 practice cells
+    // Practice cells — light gray guide characters. Words use fewer, wider cells.
+    const practiceCount = isWord ? 3 : 8;
+    const minPracticeStart = isWord ? margin + 78 : margin + 50;
+    const practiceStartX = Math.max(xPos + 2, minPracticeStart);
+    const remainingW = margin + pageW - practiceStartX;
+    const practiceCellW = remainingW > 12 ? remainingW / practiceCount : 0;
 
-    for (let c = 0; c < 8 && practiceStartX + c * practiceCellW < margin + pageW; c++) {
+    for (let c = 0; c < practiceCount && practiceCellW > 0 && practiceStartX + c * practiceCellW < margin + pageW; c++) {
       const cx = practiceStartX + c * practiceCellW;
       // Dotted cell border
       doc.setDrawColor(200, 200, 200);
       doc.setLineDashPattern([0.5, 0.5], 0);
       doc.rect(cx, charRowY, practiceCellW, rowH);
 
-      // Light gray guide character
+      // Light gray guide character or word
       if (c < 2) {
-        addTextImage(doc, char.takri, "'Noto Sans Takri', sans-serif", 12, cx + 1, charRowY, rowH, '#d0d0d0');
+        addTextImage(doc, char.takri, "'Noto Sans Takri', sans-serif", isWord ? 10 : 12, cx + 1, charRowY, rowH, '#d0d0d0');
       }
     }
 
     doc.setLineDashPattern([], 0);
     curY += rowH;
+
+    if (isWord && char.rule) {
+      doc.setFontSize(7);
+      doc.setFont('helvetica', 'italic');
+      doc.setTextColor(120, 120, 120);
+      doc.text(char.rule, margin + 2, curY + 3.5);
+      doc.setTextColor(0, 0, 0);
+      doc.setFont('helvetica', 'normal');
+      curY += ruleH;
+    }
 
     // Empty practice rows
     for (let r = 0; r < reps; r++) {
@@ -406,6 +428,9 @@ export default function PracticeSheets() {
                         )}
                         {displayMode === 'takri-dev-roman' && (
                           <span className="preview-roman">{char.roman}</span>
+                        )}
+                        {char.rule && (
+                          <span className="preview-roman">{char.rule}</span>
                         )}
                       </div>
                       <div className="preview-practice">

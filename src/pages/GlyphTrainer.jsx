@@ -180,7 +180,7 @@ export default function GlyphTrainer() {
                   </>
                 ) : (
                   <>
-                    Each card pits a Takri letter against a claimed pair.
+                    Each card pits a Takri letter or word against a claimed pair.
                     Fling <strong>right</strong> if they&apos;re a real match (YEP!),{' '}
                     <strong>left</strong> if it&apos;s a fake (NAH).
                   </>

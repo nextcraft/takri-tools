@@ -5,6 +5,7 @@ import {
   SPECIAL_CONSONANTS,
   REFERENCE_SECTIONS,
 } from '../data/takri-mappings';
+import { PRACTICE_WORD_ITEMS } from '../data/practice-words';
 
 export const STATS_STORAGE_KEY = 'takri-glyph-trainer-v1';
 
@@ -50,6 +51,7 @@ export const DECK_PRESETS = [
   { id: 'vowels', label: 'Vowels only', groupIds: ['vowels'] },
   { id: 'consonants', label: 'All consonants', groupIds: CONSONANT_GROUP_IDS },
   { id: 'numerals', label: 'Numerals', groupIds: ['numerals'] },
+  { id: 'words', label: 'Words', groupIds: ['words'] },
 ];
 
 export const ADVANCED_GROUP_IDS = ['vowel-signs', 'special'];
@@ -103,6 +105,13 @@ function buildCharPool(groupIds, includeAdvanced) {
       roman: String(n.value),
       name: `Digit ${n.value}`,
     })), 'numerals'));
+  }
+
+  if (ids.has('words')) {
+    pool.push(...withSection(PRACTICE_WORD_ITEMS.map((word) => ({
+      ...word,
+      name: word.gloss || word.roman,
+    })), 'words'));
   }
 
   const seen = new Set();
