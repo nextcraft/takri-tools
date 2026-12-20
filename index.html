@@ -9,9 +9,19 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Takri&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/takri-tools/assets/index-CmJcuQ9v.js"></script>
-  <link rel="stylesheet" crossorigin href="/takri-tools/assets/index-DCQpLqvb.css">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Takri&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('takri-theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.setAttribute('data-theme', stored);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" crossorigin src="/takri-tools/assets/index-MVYkKQeI.js"></script>
+  <link rel="stylesheet" crossorigin href="/takri-tools/assets/index-D5KXJ4v_.css">
 </head>
 <body>
   <div id="root"></div>
